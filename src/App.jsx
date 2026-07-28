@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
@@ -34,6 +35,7 @@ export default function App() {
         </main>
         <Footer />
       </div>
+      <Analytics />
     </>
   );
 }
