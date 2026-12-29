@@ -48,6 +48,26 @@ body {
 /* The accent-gradient wash that used to live here is now the WebGL contour
    field in components/Backdrop.jsx. */
 
+/* Quiets the contour field behind the work, where there is a lot to read. */
+.work-calm {
+  background: linear-gradient(
+    transparent,
+    rgb(16 16 20 / 0.82) 10rem calc(100% - 10rem),
+    transparent
+  );
+}
+
+/* The next project, inside the popup */
+.work-in {
+  animation: work-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes work-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
 /* Subtle grain/texture over the backdrop — keeps it editorial */
 body::before {
   content: "";
