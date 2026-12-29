@@ -7,20 +7,19 @@
 // `earlier` is the plain list underneath.
 export const projects = [
   {
-    clip: "architype",
-    title: "ArchiType",
-    year: "2026",
-    context: "Junction 2026 · Team of four",
+    clip: "pecto",
+    light: true, // the site has no dark theme, so its preview is dimmed
+    title: "Pecto",
+    year: "2023 — 2026",
+    context: "ThinkAi OY",
     blurb:
-      "Ask a floor plan a question and see where on the drawing the answer comes from. It was right on 82% of 1,000 held-out questions, at a third of the cost of a plain vision model.",
-    tags: ["Python", "Computer vision", "Three.js"],
-    live: "https://blueprints.d-m-g.dev",
-    repo: "https://github.com/d-m-g/architype",
-    how: "A question becomes a small query that runs on the plan's own geometry: rooms, doors, windows and fixtures. Scanned plans first go through a detector we trained at the weekend. When no query fits, or the answer looks unsure, a vision model takes over. Every answer marks its evidence on the drawing and says how sure it is.",
+      "A language-learning app you can use with your hands full. I built the iOS UI from Figma in SwiftUI, worked on the Python backend and the Android app, and took it through App Store release.",
+    tags: ["Swift", "SwiftUI", "Python"],
+    live: "https://pecto.ai",
+    how: "You listen, and answer with the buttons on your steering wheel or earbuds: next if a word was easy, back if it was hard. A spaced-repetition scheduler brings each word back shortly before you would forget it. The vocabulary follows real course books.",
     facts: [
-      ["Right on 1,000 questions", "82%"],
-      ["Best plain vision model", "77%"],
-      ["Cost of those 1,000", "$0.91 against $2.61"],
+      ["Platforms", "iOS and Android"],
+      ["Reviews", "FSRS scheduler"],
     ],
   },
   {
@@ -54,6 +53,38 @@ export const projects = [
     ],
   },
   {
+    clip: "todo",
+    title: "Todo",
+    year: "2026",
+    context: "Personal project",
+    blurb:
+      "Type or say a line, and Claude turns it into a task with a deadline, an estimate and a time in the day. The card shows only what is running, what is slipping and what is next.",
+    tags: ["React", "SQLite", "Claude", "Whisper"],
+    live: "https://todo.d-m-g.dev/demo",
+    how: "Claude reads each new line next to the open tasks, so importance is judged against everything else. It notices duplicates, and tasks that have to wait for another one. The app plans at most two fixed blocks a day, and reads and writes my iCloud calendar. Speech becomes text on my own server, and the recording is deleted right after.",
+    facts: [
+      ["Planned blocks a day", "Two at most"],
+      ["Data", "One SQLite file and a daily backup"],
+    ],
+  },
+  {
+    clip: "architype",
+    title: "ArchiType",
+    year: "2026",
+    context: "Junction 2026 · Team of four",
+    blurb:
+      "Ask a floor plan a question and see where on the drawing the answer comes from. It was right on 82% of 1,000 held-out questions, at a third of the cost of a plain vision model.",
+    tags: ["Python", "Computer vision", "Three.js"],
+    live: "https://blueprints.d-m-g.dev",
+    repo: "https://github.com/d-m-g/architype",
+    how: "A question becomes a small query that runs on the plan's own geometry: rooms, doors, windows and fixtures. Scanned plans first go through a detector we trained at the weekend. When no query fits, or the answer looks unsure, a vision model takes over. Every answer marks its evidence on the drawing and says how sure it is.",
+    facts: [
+      ["Right on 1,000 questions", "82%"],
+      ["Best plain vision model", "77%"],
+      ["Cost of those 1,000", "$0.91 against $2.61"],
+    ],
+  },
+  {
     clip: "wipeday",
     title: "Wipeday",
     year: "2026",
@@ -66,22 +97,6 @@ export const projects = [
     facts: [
       ["Monuments", "19"],
       ["Price", "Free, no ads, no sign-up"],
-    ],
-  },
-  {
-    clip: "pecto",
-    light: true, // the site has no dark theme, so its preview is dimmed
-    title: "Pecto",
-    year: "2023 — 2026",
-    context: "ThinkAi OY",
-    blurb:
-      "A language-learning app you can use with your hands full. I built the iOS UI from Figma in SwiftUI, worked on the Python backend and the Android app, and took it through App Store release.",
-    tags: ["Swift", "SwiftUI", "Python"],
-    live: "https://pecto.ai",
-    how: "You listen, and answer with the buttons on your steering wheel or earbuds: next if a word was easy, back if it was hard. A spaced-repetition scheduler brings each word back shortly before you would forget it. The vocabulary follows real course books.",
-    facts: [
-      ["Platforms", "iOS and Android"],
-      ["Reviews", "FSRS scheduler"],
     ],
   },
   {
@@ -99,21 +114,6 @@ export const projects = [
       ["Collapses caught by the riskiest 10%", "65%"],
       ["Same list from the plain trend", "48%"],
       ["Live games scored", "About 1,550"],
-    ],
-  },
-  {
-    clip: "todo",
-    title: "Todo",
-    year: "2026",
-    context: "Personal project",
-    blurb:
-      "Type or say a line, and Claude turns it into a task with a deadline, an estimate and a time in the day. The card shows only what is running, what is slipping and what is next.",
-    tags: ["React", "SQLite", "Claude", "Whisper"],
-    live: "https://todo.d-m-g.dev/demo",
-    how: "Claude reads each new line next to the open tasks, so importance is judged against everything else. It notices duplicates, and tasks that have to wait for another one. The app plans at most two fixed blocks a day, and reads and writes my iCloud calendar. Speech becomes text on my own server, and the recording is deleted right after.",
-    facts: [
-      ["Planned blocks a day", "Two at most"],
-      ["Data", "One SQLite file and a daily backup"],
     ],
   },
   {

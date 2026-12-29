@@ -42,8 +42,10 @@ function draw(grid, amounts) {
     frame.firstElementChild.style.opacity = 0.42 + 0.58 * a;
     title.style.transform = `translate3d(${x}px, ${y + h}px, 0) translateY(-100%)`;
     title.style.width = `${w}px`;
-    title.firstElementChild.style.width = `${slim}px`; // or its lines would break anew on the way
-    title.style.opacity = Math.max(0, 1 - 2.5 * a);
+    const [fade, name] = title.children;
+    fade.style.opacity = 1 - 0.15 * a; // the open preview shows through behind its name
+    fade.style.maxHeight = `${h}px`; // a long name must not darken the tile above
+    name.style.width = `${slim}px`; // or its lines would break anew on the way
   });
 }
 
@@ -63,8 +65,9 @@ export default function Mosaic({ open, setOpen, onMore, lifted, near }) {
                 <Clip project={p} playing={near && i === open} />
                 <span className="absolute inset-0 bg-accent opacity-0 group-focus-visible:opacity-20" />
               </span>
-              <span className="pointer-events-none absolute left-0 top-0 block bg-linear-to-t from-ink from-25% to-transparent pt-10 font-heading text-sm font-bold leading-tight text-foreground transition-colors duration-300 group-hover:text-accent-soft sm:pt-14 sm:text-lg">
-                <span className="block p-3 sm:p-4">{p.title}</span>
+              <span className="pointer-events-none absolute left-0 top-0 block pt-10 font-heading text-sm font-bold leading-tight text-foreground transition-colors duration-300 group-hover:text-accent-soft sm:pt-14 sm:text-lg">
+                <span className="absolute inset-x-0 bottom-0 h-full bg-linear-to-t from-ink from-25% to-transparent" />
+                <span className="relative block p-3 sm:p-4">{p.title}</span>
               </span>
             </button>
           );
